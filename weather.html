@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather - AI Farmer Advisory</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/d10e3b6e0b.js" crossorigin="anonymous"></script>
+</head>
+<body class="detail-page">
+  <div class="detail-topbar">
+    <button class="icon-btn left" id="backBtn"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="detail-title">🌦️ Weather Forecast</div>
+    <button class="icon-btn right" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <main class="detail-content slide-in">
+    <section class="detail-block">
+      <h2>Check Weather by Location</h2>
+      <div class="weather-input">
+        <input type="text" id="cityInput" placeholder="Enter city or village name...">
+        <button id="searchBtn">Search</button>
+      </div>
+      <p id="currWeather">🌍 Please enter location to get weather.</p>
+    </section>
+
+    <section class="detail-block">
+      <h2>5-Day Forecast</h2>
+      <div class="forecast-grid" id="forecast"></div>
+    </section>
+  </main>
+
+  <script src="detail.js"></script>
+  <script src="script-weather.js"></script>
+</body>
+</html>

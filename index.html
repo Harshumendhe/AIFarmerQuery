@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Farmer Advisory</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/d10e3b6e0b.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">🌱 Agri Mithram</div>
+      <nav>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="login.html">Sign-up/Login</a></li>
+        </ul>
+      </nav>
+      <div class="language">
+        <select>
+          <option>English</option>
+          <option>हिंदी</option>
+          <option>मराठी</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero" >
+      <div class="hero-text">
+        <h1>AI Based Farmer Query Support and Advisory System</h1>
+        <p>
+          Get instant answers to your farming queries and receive personalized
+          advice tailored to your needs.
+        </p>
+        <div class="query-box">
+          <input type="text" placeholder="Enter your query..." />
+          <button onclick="submitQuery()">Submit</button>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="farmer.png" alt="Farmer Illustration" />
+      </div>
+    </section>
+
+    <!-- Farm Data -->
+    <section class="farm-data">
+      <h2>Farm Data</h2>
+      <div class="cards">
+        <div
+          class="card"
+          onclick="location.href='weather.html'"
+          title="Open Weather Details"
+        >
+          <h3>☀️ Weather</h3>
+          <p>Nagpur - 32°C, Sunny'</p>
+        </div>
+        <div
+          class="card"
+          onclick="location.href='mandi.html'"
+          title="Open Mandi Price"
+        >
+          <h3>₹ Mandi Price</h3>
+          <p>Wheat ₹2200/qtl<br />Soyabean ₹4200/qtl</p>
+        </div>
+        <div
+          class="card"
+          onclick="location.href='soil.html'"
+          title="Open Soil Information"
+        >
+          <h3>🌱 Soil Info</h3>
+          <p>Soil moisture: 68%<br />pH: 6.5 (Good)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About and contact us -->
+    <!-- About Section -->
+    <section class="about" id="about">
+      <h2>About Us</h2>
+      
+        <!-- <ul class="p">
+           Agri Mithram is your smart digital farming companion.
+        Our AI-powered advisory system helps farmers make informed decisions
+        about crops, soil, mandi prices, and weather.
+        With real-time updates and personalized support, we aim to bring
+        technology closer to every farmer.
+        </ul> -->
+       
+      
+      <div class="about-boxes">
+        <div class="about-card">
+          <h3>🌱 Our Mission</h3>
+          <p>
+            To empower farmers with AI-driven solutions for crops, soil,
+            weather, and mandi prices.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>🤖 Smart Advisory</h3>
+          <p>
+            Instant query support via chatbot, image upload, and personalized
+            recommendations.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>📊 Trusted Data</h3>
+          <p>
+            Weather, mandi prices, and soil info from reliable government &
+            research sources.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <h2>Contact Us</h2>
+      <div class="contact-container">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <div class="info-card">
+            <h3>📍 Address</h3>
+            <p>Nagpur, Maharashtra, India</p>
+          </div>
+          <div class="info-card">
+            <h3>📞 Phone</h3>
+            <p>+91 98765 43210</p>
+          </div>
+          <div class="info-card">
+            <h3>📧 Email</h3>
+            <p>support@agrimithram.com</p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3>Send us a Message</h3>
+          <form>
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <input type="text" placeholder="Your Mobile" />
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- <footer>
+	<p>
+		Created with <i class="fa fa-heart"></i> by
+		<a target="_blank" href="https://florin-pop.com">Agri Mithram</a>
+	
+	</p>
+</footer> -->
+
+    <!-- Chatbot Button -->
+    <button class="chatbot-btn" onclick="toggleChat()">💬 Help</button>
+
+    <!-- Chatbot Box -->
+    <div class="chatbot-box" id="chatbotBox">
+      <div class="chatbot-header">
+        <span>AI Chatbot</span>
+        <div class="chatbot-controls">
+          <button id="fullscreenBtn"><i class="fa-solid fa-expand"></i></button>
+          <button onclick="toggleChat()">✖</button>
+        </div>
+      </div>
+      <div class="chatbot-messages" id="chatMessages">
+        <p class="bot-msg">👋 Hello! How can I help you?</p>
+      </div>
+      <div class="chatbot-input">
+        <label for="fileUpload" class="upload-btn"
+          ><i class="fa-solid fa-image"></i
+        ></label>
+        <input type="file" id="fileUpload" accept="image/*" hidden />
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Type your message..."
+          onkeypress="handleKeyPress(event)"
+        />
+        <button onclick="startMic()">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <button onclick="sendMessage()">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+    
+    
+    
+
+    <script src="script.js"></script>
+  </body>
+</html>
